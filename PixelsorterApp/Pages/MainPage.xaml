@@ -34,295 +34,297 @@
 
                 <VerticalStackLayout Padding="20,20,20,30" Spacing="16">
 
-                <!--  Headder  -->
-                <Grid
-                    ColumnDefinitions="*,Auto"
-                    ColumnSpacing="8"
-                    RowDefinitions="Auto,Auto">
-                    <Label
-                        Grid.Row="0"
-                        Grid.Column="0"
-                        FontAttributes="Bold"
-                        FontFamily="SpaceGroteskBold"
-                        FontSize="28"
-                        SemanticProperties.HeadingLevel="Level1"
-                        Text="{localization:Translate PixelSorterHeader}" />
-                    <Label
-                        Grid.Row="1"
-                        Grid.Column="0"
-                        FontFamily="SpaceGroteskRegular"
-                        FontSize="14"
-                        Opacity="0.8"
-                        Text="{localization:Translate AppSlogan}" />
-                    <Button
-                        Grid.Row="0"
-                        Grid.RowSpan="2"
-                        Grid.Column="1"
-                        Padding="0"
-                        BackgroundColor="Transparent"
-                        Clicked="OnOpenHelpClicked"
-                        Command="{Binding OpenHelpCommand}"
-                        CornerRadius="18"
-                        FontFamily="MaterialSymbolsFont"
-                        FontSize="22"
-                        HeightRequest="36"
-                        SemanticProperties.Description="Open additional app options"
-                        SemanticProperties.Hint="Opens help options including licenses and privacy policy"
-                        Text="{x:Static local:MaterialSymbolsFont.VertMenuDots}"
-                        TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight},
-                                                    Dark={StaticResource TextSecondaryDark}}"
-                        WidthRequest="36" />
-                </Grid>
-
-                <!--  Image box (inline in single-pane mode; moved to leftPaneHost when foldable is open)  -->
-                <ContentView x:Name="inlineImageHost">
-                    <Border
-                        x:Name="imagePreviewBorder"
-                        Padding="12"
-                        StrokeShape="RoundRectangle 16"
-                        StyleClass="Elevation3">
-                    <Border.Shadow>
-                        <Shadow
-                            Brush="{AppThemeBinding Light={StaticResource Black},
-                                                    Dark={StaticResource White}}"
-                            Opacity="0.08"
-                            Radius="12"
-                            Offset="0,3" />
-                    </Border.Shadow>
-                    <Grid RowDefinitions="Auto,Auto,Auto">
-                        <local:ImageViewer
-                            x:Name="imageViewer"
-                            Grid.Row="0"
-                            HeightRequest="190"
-                            ImageTapped="LoadImage_Clicked"
-                            IsEnabled="{Binding IsInteractionEnabled}"
-                            SemanticProperties.Description="Image viewer"
-                            StyleClass="Elevation5" />
-                        <Border
-                            x:Name="loadingOverlayBorder"
-                            Grid.Row="0"
-                            InputTransparent="False"
-                            IsVisible="False">
-                            <Grid
-                                x:Name="loadingOverlay"
-                                BackgroundColor="#80000000"
-                                InputTransparent="False"
-                                SemanticProperties.Description="Busy">
-                                <VerticalStackLayout
-                                    HorizontalOptions="Center"
-                                    Spacing="14"
-                                    VerticalOptions="Center">
-                                    <views:PulsingDotsView x:Name="pulsingDots" />
-                                    <Label
-                                        x:Name="loadingOverlayLabel"
-                                        FontFamily="SpaceGroteskBold"
-                                        FontSize="13"
-                                        HorizontalTextAlignment="Center"
-                                        Opacity="0"
-                                        Text=""
-                                        TextColor="{StaticResource White}" />
-                                </VerticalStackLayout>
-
-                            </Grid>
-                        </Border>
-                        <views:AngleArrowOverlayView
-                            Grid.Row="0"
-                            HorizontalOptions="Center"
-                            InputTransparent="True"
-                            VerticalOptions="Center" />
-                        <!--  Share FAB overlaid on image  -->
-                        <Border
-                            x:Name="shareFab"
-                            Grid.Row="0"
-                            Margin="0,0,8,8"
-                            IsVisible="False"
-                            Opacity="0"
-                            Scale="0.5"
-                            Style="{StaticResource ShareFabStyle}">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ShareImageCommand}" />
-                            </Border.GestureRecognizers>
-                            <Image
-                                HeightRequest="20"
-                                HorizontalOptions="Center"
-                                VerticalOptions="Center"
-                                WidthRequest="20">
-                                <Image.Source>
-                                    <OnPlatform x:TypeArguments="ImageSource">
-                                        <On Platform="Android" Value="shareicon_android.png" />
-                                        <On Platform="iOS, MacCatalyst" Value="shareicon_ios.png" />
-                                        <On Platform="WinUI" Value="shareicon_windows.png" />
-                                    </OnPlatform>
-                                </Image.Source>
-                            </Image>
-                        </Border>
+                    <!--  Headder  -->
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="8"
+                        RowDefinitions="Auto,Auto">
                         <Label
-                            x:Name="whatIsThisLabel"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontFamily="SpaceGroteskBold"
+                            FontSize="28"
+                            SemanticProperties.HeadingLevel="Level1"
+                            Text="{localization:Translate PixelSorterHeader}" />
+                        <Label
                             Grid.Row="1"
-                            Margin="0,8,0,0"
-                            FontSize="12"
-                            HorizontalOptions="Center"
-                            SemanticProperties.Description="Current image caption"
-                            Text="{Binding CurrentCaption}"
+                            Grid.Column="0"
+                            FontFamily="SpaceGroteskRegular"
+                            FontSize="14"
+                            Opacity="0.8"
+                            Text="{localization:Translate AppSlogan}" />
+                        <Button
+                            Grid.Row="0"
+                            Grid.RowSpan="2"
+                            Grid.Column="1"
+                            Padding="0"
+                            BackgroundColor="Transparent"
+                            Clicked="OnOpenHelpClicked"
+                            Command="{Binding OpenHelpCommand}"
+                            CornerRadius="18"
+                            FontFamily="MaterialSymbolsFont"
+                            FontSize="22"
+                            HeightRequest="36"
+                            SemanticProperties.Description="Open additional app options"
+                            SemanticProperties.Hint="Opens help options including licenses and privacy policy"
+                            Text="{x:Static local:MaterialSymbolsFont.VertMenuDots}"
                             TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight},
                                                         Dark={StaticResource TextSecondaryDark}}"
-                            VerticalOptions="Center" />
-                        <!--  Angle slider under the caption  -->
-                        <Grid
-                            Grid.Row="2"
-                            Margin="0,8,0,0"
-                            ColumnDefinitions="*, Auto"
-                            ColumnSpacing="8"
-                            IsVisible="{Binding ShowAngleSlider}"
-                            RowDefinitions="Auto, Auto">
-                            <Slider
-                                Grid.Row="0"
-                                Grid.Column="0"
-                                IsEnabled="{Binding IsInteractionEnabled}"
-                                Maximum="360"
-                                Minimum="0"
-                                ThumbColor="{AppThemeBinding Dark={StaticResource Primary},
-                                                             Light={StaticResource PrimaryDark}}"
-                                VerticalOptions="Center"
-                                Value="{Binding ArbitraryAngleValue, Mode=TwoWay}" />
-                            <Label
-                                Grid.Row="0"
-                                Grid.Column="1"
-                                Margin="0,0,4,0"
-                                FontFamily="JetBrainsMonoRegular"
-                                FontSize="14"
-                                HorizontalTextAlignment="End"
-                                LineBreakMode="NoWrap"
-                                MaxLines="1"
-                                Text="{Binding ArbitraryAngleValueText}"
-                                TextColor="{AppThemeBinding Dark={StaticResource White},
-                                                            Light={StaticResource Black}}"
-                                VerticalOptions="Center"
-                                WidthRequest="80" />
-                            <Label
-                                Grid.Row="1"
-                                Grid.Column="0"
-                                Grid.ColumnSpan="2"
-                                HorizontalOptions="Center"
-                                Text="{localization:Translate DirectionAngle_Title}"
-                                TextColor="{AppThemeBinding Dark={StaticResource White},
-                                                            Light={StaticResource Black}}"
-                                VerticalOptions="Center" />
-                        </Grid>
+                            WidthRequest="36" />
                     </Grid>
-                    </Border>
-                </ContentView>
 
-                <Label
-                    SemanticProperties.HeadingLevel="Level2"
-                    Style="{StaticResource CardHeaderLabel}"
-                    Text="{localization:Translate HeaderSortSettings}" />
+                    <!--  Image box (inline in single-pane mode; moved to leftPaneHost when foldable is open)  -->
+                    <ContentView x:Name="inlineImageHost">
+                        <Border
+                            x:Name="imagePreviewBorder"
+                            Padding="12"
+                            StrokeShape="RoundRectangle 16"
+                            StyleClass="Elevation3">
+                            <Border.Shadow>
+                                <Shadow
+                                    Brush="{AppThemeBinding Light={StaticResource Black},
+                                                            Dark={StaticResource White}}"
+                                    Opacity="0.08"
+                                    Radius="12"
+                                    Offset="0,3" />
+                            </Border.Shadow>
+                            <Grid RowDefinitions="Auto,Auto,Auto">
+                                <local:ImageViewer
+                                    x:Name="imageViewer"
+                                    Grid.Row="0"
+                                    HeightRequest="190"
+                                    ImageTapped="LoadImage_Clicked"
+                                    IsEnabled="{Binding IsInteractionEnabled}"
+                                    SemanticProperties.Description="Image viewer"
+                                    StyleClass="Elevation5" />
+                                <Border
+                                    x:Name="loadingOverlayBorder"
+                                    Grid.Row="0"
+                                    InputTransparent="False"
+                                    IsVisible="False">
+                                    <Grid
+                                        x:Name="loadingOverlay"
+                                        BackgroundColor="#80000000"
+                                        InputTransparent="False"
+                                        SemanticProperties.Description="Busy">
+                                        <VerticalStackLayout
+                                            HorizontalOptions="Center"
+                                            Spacing="14"
+                                            VerticalOptions="Center">
+                                            <views:PulsingDotsView x:Name="pulsingDots" />
+                                            <Label
+                                                x:Name="loadingOverlayLabel"
+                                                FontFamily="SpaceGroteskBold"
+                                                FontSize="13"
+                                                HorizontalTextAlignment="Center"
+                                                Opacity="0"
+                                                Text=""
+                                                TextColor="{StaticResource White}" />
+                                        </VerticalStackLayout>
 
-                <Border StyleClass="Elevation3">
-                    <Border.Shadow>
-                        <Shadow
-                            Brush="{AppThemeBinding Light={StaticResource Black},
-                                                    Dark={StaticResource White}}"
-                            Opacity="0.10"
-                            Radius="10"
-                            Offset="0,3" />
-                    </Border.Shadow>
-                    <VerticalStackLayout Spacing="0">
-                        <VerticalStackLayout Padding="16,16,16,8" Spacing="16">
-                            <!--  Workaround for UraniumUI bug #715  -->
-                            <VerticalStackLayout Spacing="4">
+                                    </Grid>
+                                </Border>
+                                <views:AngleArrowOverlayView
+                                    Grid.Row="0"
+                                    HorizontalOptions="Center"
+                                    InputTransparent="True"
+                                    VerticalOptions="Center" />
+                                <!--  Share FAB overlaid on image  -->
+                                <Border
+                                    x:Name="shareFab"
+                                    Grid.Row="0"
+                                    Margin="0,0,8,8"
+                                    IsVisible="False"
+                                    Opacity="0"
+                                    Scale="0.5"
+                                    Style="{StaticResource ShareFabStyle}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ShareImageCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <Image
+                                        HeightRequest="20"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        WidthRequest="20">
+                                        <Image.Source>
+                                            <OnPlatform x:TypeArguments="ImageSource">
+                                                <On Platform="Android" Value="shareicon_android.png" />
+                                                <On Platform="iOS, MacCatalyst" Value="shareicon_ios.png" />
+                                                <On Platform="WinUI" Value="shareicon_windows.png" />
+                                            </OnPlatform>
+                                        </Image.Source>
+                                    </Image>
+                                </Border>
                                 <Label
+                                    x:Name="whatIsThisLabel"
+                                    Grid.Row="1"
+                                    Margin="0,8,0,0"
                                     FontSize="12"
-                                    Text="{localization:Translate SortBy}"
-                                    TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
-                                                                Dark={StaticResource TextPrimaryDark}}" />
-                                <material:SelectField
-                                    x:Name="sortBy"
-                                    AllowClear="False"
-                                    IsEnabled="{Binding IsInteractionEnabled}"
-                                    ItemsSource="{Binding SortByOptions}"
-                                    SelectedItem="{Binding SelectedSortBy, Mode=TwoWay}"
-                                    SemanticProperties.Description="A dropdown menu to select what to sort the Pixels by"
-                                    Style="{StaticResource MySelectFieldStyle}"
-                                    TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
-                                                                Dark={StaticResource TextPrimaryDark}}" />
-                            </VerticalStackLayout>
-                            <!--  Workaround for UraniumUI bug #715  -->
-                            <VerticalStackLayout Spacing="4">
-                                <Label
-                                    FontSize="12"
-                                    Text="{localization:Translate Direction}"
-                                    TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
-                                                                Dark={StaticResource TextPrimaryDark}}" />
-                                <material:SelectField
-                                    x:Name="sortDirection"
-                                    AllowClear="False"
-                                    IsEnabled="{Binding IsInteractionEnabled}"
-                                    ItemsSource="{Binding SortDirectionOptions}"
-                                    SelectedItem="{Binding SelectedSortDirection, Mode=TwoWay}"
-                                    SemanticProperties.Description="A dropdown to select in what direction to sort the pixels"
-                                    Style="{StaticResource MySelectFieldStyle}"
-                                    TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
-                                                                Dark={StaticResource TextPrimaryDark}}" />
+                                    HorizontalOptions="Center"
+                                    SemanticProperties.Description="Current image caption"
+                                    Text="{Binding CurrentCaption}"
+                                    TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight},
+                                                                Dark={StaticResource TextSecondaryDark}}"
+                                    VerticalOptions="Center" />
+                                <!--  Angle slider under the caption  -->
+                                <Grid
+                                    Grid.Row="2"
+                                    Margin="0,8,0,0"
+                                    ColumnDefinitions="*, Auto"
+                                    ColumnSpacing="8"
+                                    IsVisible="{Binding ShowAngleSlider}"
+                                    RowDefinitions="Auto, Auto">
+                                    <Slider
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        IsEnabled="{Binding IsInteractionEnabled}"
+                                        Maximum="360"
+                                        Minimum="0"
+                                        ThumbColor="{AppThemeBinding Dark={StaticResource Primary},
+                                                                     Light={StaticResource PrimaryDark}}"
+                                        VerticalOptions="Center"
+                                        Value="{Binding ArbitraryAngleValue, Mode=TwoWay}" />
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Margin="0,0,4,0"
+                                        FontFamily="JetBrainsMonoRegular"
+                                        FontSize="14"
+                                        HorizontalTextAlignment="End"
+                                        LineBreakMode="NoWrap"
+                                        MaxLines="1"
+                                        Text="{Binding ArbitraryAngleValueText}"
+                                        TextColor="{AppThemeBinding Dark={StaticResource White},
+                                                                    Light={StaticResource Black}}"
+                                        VerticalOptions="Center"
+                                        WidthRequest="80" />
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="2"
+                                        HorizontalOptions="Center"
+                                        Text="{localization:Translate DirectionAngle_Title}"
+                                        TextColor="{AppThemeBinding Dark={StaticResource White},
+                                                                    Light={StaticResource Black}}"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </ContentView>
+
+                    <Label
+                        SemanticProperties.HeadingLevel="Level2"
+                        Style="{StaticResource CardHeaderLabel}"
+                        Text="{localization:Translate HeaderSortSettings}" />
+
+                    <Border StyleClass="Elevation3">
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="{AppThemeBinding Light={StaticResource Black},
+                                                        Dark={StaticResource White}}"
+                                Opacity="0.10"
+                                Radius="10"
+                                Offset="0,3" />
+                        </Border.Shadow>
+                        <VerticalStackLayout Spacing="0">
+                            <VerticalStackLayout Padding="16,16,16,8" Spacing="16">
+                                <!--  Workaround for UraniumUI bug #715  -->
+                                <VerticalStackLayout Spacing="4">
+                                    <Label
+                                        FontSize="12"
+                                        Text="{localization:Translate SortBy}"
+                                        TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
+                                                                    Dark={StaticResource TextPrimaryDark}}" />
+                                    <material:SelectField
+                                        x:Name="sortBy"
+                                        AllowClear="False"
+                                        IsEnabled="{Binding IsInteractionEnabled}"
+                                        ItemsSource="{Binding SortByOptions}"
+                                        SelectedItem="{Binding SelectedSortBy, Mode=TwoWay}"
+                                        SemanticProperties.Description="A dropdown menu to select what to sort the Pixels by"
+                                        Style="{StaticResource MySelectFieldStyle}"
+                                        TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
+                                                                    Dark={StaticResource TextPrimaryDark}}" />
+                                </VerticalStackLayout>
+                                <!--  Workaround for UraniumUI bug #715  -->
+                                <VerticalStackLayout Spacing="4">
+                                    <Label
+                                        FontSize="12"
+                                        Text="{localization:Translate Direction}"
+                                        TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
+                                                                    Dark={StaticResource TextPrimaryDark}}" />
+                                    <material:SelectField
+                                        x:Name="sortDirection"
+                                        AllowClear="False"
+                                        IsEnabled="{Binding IsInteractionEnabled}"
+                                        ItemsSource="{Binding SortDirectionOptions}"
+                                        SelectedItem="{Binding SelectedSortDirection, Mode=TwoWay}"
+                                        SemanticProperties.Description="A dropdown to select in what direction to sort the pixels"
+                                        Style="{StaticResource MySelectFieldStyle}"
+                                        TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
+                                                                    Dark={StaticResource TextPrimaryDark}}" />
+                                </VerticalStackLayout>
                             </VerticalStackLayout>
                         </VerticalStackLayout>
-                    </VerticalStackLayout>
-                </Border>
+                    </Border>
 
-                <Label Style="{StaticResource CardHeaderLabel}" Text="{localization:Translate HeaderMaskingOptions}" />
+                    <Label Style="{StaticResource CardHeaderLabel}" Text="{localization:Translate HeaderMaskingOptions}" />
 
-                <views:MaskingOptionsView />
+                    <views:MaskingOptionsView />
 
-                <views:PresetsView />
+                    <views:PresetsView />
 
-            </VerticalStackLayout>
-        </ScrollView>
+                    <views:AutoSettingsView />
 
-        <!--  Sticky bottom action bar: Sort always visible, Save appears after first sort  -->
-        <Grid
-            Grid.Row="1"
-            Padding="20,0,20,0"
-            BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundLight},
-                                              Dark={StaticResource PageBackgroundDark}}"
-            ColumnSpacing="12">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-            </Grid.RowDefinitions>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <!--  Hairline separator so the sticky bar reads as elevated over scroll content  -->
-            <BoxView
-                Grid.Row="0"
-                Grid.ColumnSpan="2"
-                HeightRequest="1"
-                Color="{AppThemeBinding Light={StaticResource DividerLight},
-                                        Dark={StaticResource DividerDark}}" />
-            <Button
-                x:Name="sortBtn"
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!--  Sticky bottom action bar: Sort always visible, Save appears after first sort  -->
+            <Grid
                 Grid.Row="1"
-                Grid.Column="0"
-                Margin="0,8,0,16"
-                Command="{Binding SortCommand}"
-                HorizontalOptions="Fill"
-                IsEnabled="{Binding IsSortEnabled}"
-                SemanticProperties.Description="Sort the loaded image using the current settings"
-                Text="{localization:Translate Sort}" />
-            <Button
-                x:Name="saveBtn"
-                Grid.Row="1"
-                Grid.Column="1"
-                Margin="0,8,0,16"
-                Command="{Binding SaveCommand}"
-                HorizontalOptions="Fill"
-                IsEnabled="{Binding IsSaveEnabled}"
-                IsVisible="{Binding IsSaveVisible}"
-                MinimumWidthRequest="140"
-                SemanticProperties.Description="Save the sorted image to your photo gallery"
-                Style="{StaticResource SaveButtonStyle}"
-                Text="{localization:Translate common_Save}" />
+                Padding="20,0,20,0"
+                BackgroundColor="{AppThemeBinding Light={StaticResource PageBackgroundLight},
+                                                  Dark={StaticResource PageBackgroundDark}}"
+                ColumnSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <!--  Hairline separator so the sticky bar reads as elevated over scroll content  -->
+                <BoxView
+                    Grid.Row="0"
+                    Grid.ColumnSpan="2"
+                    HeightRequest="1"
+                    Color="{AppThemeBinding Light={StaticResource DividerLight},
+                                            Dark={StaticResource DividerDark}}" />
+                <Button
+                    x:Name="sortBtn"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="0,8,0,16"
+                    Command="{Binding SortCommand}"
+                    HorizontalOptions="Fill"
+                    IsEnabled="{Binding IsSortEnabled}"
+                    SemanticProperties.Description="Sort the loaded image using the current settings"
+                    Text="{localization:Translate Sort}" />
+                <Button
+                    x:Name="saveBtn"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="0,8,0,16"
+                    Command="{Binding SaveCommand}"
+                    HorizontalOptions="Fill"
+                    IsEnabled="{Binding IsSaveEnabled}"
+                    IsVisible="{Binding IsSaveVisible}"
+                    MinimumWidthRequest="140"
+                    SemanticProperties.Description="Save the sorted image to your photo gallery"
+                    Style="{StaticResource SaveButtonStyle}"
+                    Text="{localization:Translate common_Save}" />
             </Grid>
         </Grid>
     </Grid>

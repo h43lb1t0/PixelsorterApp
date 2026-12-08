@@ -1,0 +1,18 @@
+<ContentView
+    x:Class="PixelsorterApp.Views.AutoSettingsView"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:PixelsorterApp"
+    xmlns:localization="clr-namespace:LocalizationResourceManager.Maui;assembly=LocalizationResourceManager.Maui"
+    xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material">
+    <VerticalStackLayout>
+        <Button Text="Random">
+            <Button.ImageSource>
+                <FontImageSource
+                    FontFamily="MaterialSymbolsFont"
+                    Glyph="{x:Static local:MaterialSymbolsFont.Dice}"
+                    Size="20" />
+            </Button.ImageSource>
+        </Button>
+    </VerticalStackLayout>
+</ContentView>
