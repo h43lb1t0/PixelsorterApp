@@ -72,11 +72,11 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Indiko.Maui.Controls.Markdown" Version="1.10.0" />
 		<PackageReference Include="LocalizationResourceManager.Maui" Version="1.2.6" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Maui.Controls.Foldable" Version="11.0.10" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Maui.Controls.Foldable" Version="11.0.20" />
 		<PackageReference Include="SkiaSharp" Version="4.159.0" />
-		<PackageReference Include="Tomlyn" Version="2.11.1" />
+		<PackageReference Include="Tomlyn" Version="2.11.2" />
 		<PackageReference Include="UraniumUI" Version="3.0.0" />
 		<PackageReference Include="UraniumUI.Material" Version="3.0.0" />
 		<PackageReference Include="UXDivers.Popups.Maui" Version="0.9.4" />
