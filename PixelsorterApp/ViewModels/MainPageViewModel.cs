@@ -231,7 +231,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     private readonly IRelayCommand saveCommand;
     private readonly IRelayCommand loadImageCommand;
     private readonly IRelayCommand shareImageCommand;
-
+    private readonly IRelayCommand randomSettingsCommand;
     public event Action? ShareRequested;
 
     /// <summary>
@@ -287,6 +287,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
         saveCommand = new RelayCommand(() => SaveRequested?.Invoke(), () => IsSaveEnabled);
         loadImageCommand = new RelayCommand(() => LoadImageRequested?.Invoke(), () => IsInteractionEnabled);
         shareImageCommand = new RelayCommand(() => ShareRequested?.Invoke(), () => IsSaveEnabled);
+        randomSettingsCommand = new RelayCommand(ApplyRandomSettings, () => IsInteractionEnabled);
 
         sortDirectionOptions = new Dictionary<string, SortDirections>(StringComparer.Ordinal);
         allDirectionOptions = [];
@@ -470,6 +471,11 @@ public sealed partial class MainPageViewModel : BaseViewModel
     /// Gets the command that requests image sorting.
     /// </summary>
     public IRelayCommand SortCommand => sortCommand;
+
+    /// <summary>
+    /// Gets the command that requests random settings.
+    /// </summary>
+    public IRelayCommand RandomSettingsCommand => randomSettingsCommand;
 
     /// <summary>
     /// Gets the command that requests saving the focused image.
@@ -675,6 +681,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     partial void OnIsInteractionEnabledChanged(bool value)
     {
         loadImageCommand.NotifyCanExecuteChanged();
+        randomSettingsCommand.NotifyCanExecuteChanged();
     }
 
     partial void OnArbitraryAngleValueChanged(float value)
@@ -834,6 +841,12 @@ public sealed partial class MainPageViewModel : BaseViewModel
         {
             ApplyPresetState(presetState);
         }
+    }
+
+    private void ApplyRandomSettings()
+    {
+        var presetState = randomSettingsService.GenerateRandomPresetState();
+        ApplyPresetState(presetState);
     }
 
     private void ApplyPresetState(PresetState state)

@@ -4,9 +4,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:PixelsorterApp"
     xmlns:localization="clr-namespace:LocalizationResourceManager.Maui;assembly=LocalizationResourceManager.Maui"
-    xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material">
+    xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
+    xmlns:viewModels="clr-namespace:PixelsorterApp.ViewModels"
+    x:DataType="viewModels:MainPageViewModel">
     <VerticalStackLayout>
-        <Button Text="Random">
+        <Button
+            x:Name="RandomSettingsButton"
+            Command="{Binding RandomSettingsCommand}"
+            IsEnabled="{Binding IsInteractionEnabled}"
+            Text="Random">
             <Button.ImageSource>
                 <FontImageSource
                     FontFamily="MaterialSymbolsFont"
