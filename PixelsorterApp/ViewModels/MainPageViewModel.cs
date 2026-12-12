@@ -20,6 +20,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     private readonly IPresetService presetService;
     private readonly IHelpNavigationService helpNavigationService;
     private readonly IPresetNavigationService presetNavigationService;
+    private readonly IRandomSettingsService randomSettingsService;
     private readonly Dictionary<string, Func<Hsl, float>> sortByOptions = SortBy.GetAllSortingCriteria();
     private readonly Dictionary<string, SortDirections> sortDirectionOptions;
     private readonly List<LocalizedOption> allDirectionOptions;
@@ -241,12 +242,13 @@ public sealed partial class MainPageViewModel : BaseViewModel
     /// <summary>
     /// Initializes a new instance of the <see cref="MainPageViewModel"/> class.
     /// </summary>
-    public MainPageViewModel(IHelpNavigationService helpNavigationService, IPresetNavigationService presetNavigationService, IPresetService presetService, ILocalizationResourceManager resourceManager)
+    public MainPageViewModel(IHelpNavigationService helpNavigationService, IPresetNavigationService presetNavigationService, IPresetService presetService, ILocalizationResourceManager resourceManager, IRandomSettingsService randomSettingsService)
     {
         this.localizationResourceManager = resourceManager;
         this.helpNavigationService = helpNavigationService;
         this.presetNavigationService = presetNavigationService;
         this.presetService = presetService;
+        this.randomSettingsService = randomSettingsService;
 
         ((System.ComponentModel.INotifyPropertyChanged)this.localizationResourceManager).PropertyChanged += (s, e) =>
         {

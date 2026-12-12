@@ -5,7 +5,7 @@ using System.Text;
 
 namespace PixelsorterApp.Services
 {
-    internal interface IRandomSettingsService
+    public interface IRandomSettingsService
     {
         public PresetState GenerateRandomPresetState();
 

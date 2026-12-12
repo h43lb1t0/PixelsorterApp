@@ -3,7 +3,7 @@ using PixelsorterClassLib.Core;
 
 namespace PixelsorterApp.Services
 {
-    internal class RandomSettingsService : IRandomSettingsService
+    public class RandomSettingsService : IRandomSettingsService
     {
         private const int ArbitraryAngleWeight = 2;
 
