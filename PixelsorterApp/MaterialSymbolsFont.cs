@@ -13,6 +13,7 @@ namespace PixelsorterApp
         public const string Error = "\ue000";
 
         public const string Language = "\ue894";
+        public const string Dice = "\ueb40";
 
         // Navigation icons
         public const string VertMenuDots = "\ue5d4";
