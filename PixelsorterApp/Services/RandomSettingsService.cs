@@ -3,8 +3,10 @@ using PixelsorterClassLib.Core;
 
 namespace PixelsorterApp.Services
 {
-    public class RandomSettingsService : IRandomSettingsService
+    public class RandomSettingsService(IImageProcessingService imageProcessingService) : IRandomSettingsService
     {
+        private readonly IImageProcessingService imageProcessingService = imageProcessingService;
+
         private const int ArbitraryAngleWeight = 2;
 
         // All valid mask subsets the App allows (0, 1, or 2 masks; never all 3, never ChunkMask).
@@ -28,10 +30,12 @@ namespace PixelsorterApp.Services
 
         private static readonly SortDirections[] NoMaskDirections = [.. AllDirections.Where(d => !d.ToString().Contains("mask", StringComparison.OrdinalIgnoreCase))];
 
+        private bool CanUseSubjectMask =>
+            Preferences.Get("MaskingLicenseAccepted", false) && imageProcessingService.IsBackgroundMaskReady;
+
         public PresetState GenerateRandomPresetState()
         {
-            bool maskingLicenseAccepted = Preferences.Get("MaskingLicenseAccepted", false);
-            return GenerateRandomPresetState(maskingLicenseAccepted);
+            return GenerateRandomPresetState(CanUseSubjectMask);
         }
 
         private static PresetState GenerateRandomPresetState(bool allowSubjectMask)
@@ -104,11 +108,11 @@ namespace PixelsorterApp.Services
         {
             ArgumentOutOfRangeException.ThrowIfNegative(count);
 
-            bool maskingLicenseAccepted = Preferences.Get("MaskingLicenseAccepted", false);
+            bool allowSubjectMask = CanUseSubjectMask;
             List<PresetState> presetStates = [with(count)];
             for (int i = 0; i < count; i++)
             {
-                presetStates.Add(GenerateRandomPresetState(maskingLicenseAccepted));
+                presetStates.Add(GenerateRandomPresetState(allowSubjectMask));
             }
             return presetStates;
         }
