@@ -19,13 +19,11 @@ namespace PixelsorterApp.Services
             (false, true,  true)
         ];
 
-        private static readonly string[] SortByNames = SortBy.GetAllSortingCriteria().Keys.ToArray();
+        private static readonly string[] SortByNames = [.. SortBy.GetAllSortingCriteria().Keys];
 
         private static readonly SortDirections[] AllDirections = Enum.GetValues<SortDirections>();
 
-        private static readonly SortDirections[] NoMaskDirections = AllDirections
-            .Where(d => !d.ToString().Contains("mask", StringComparison.OrdinalIgnoreCase))
-            .ToArray();
+        private static readonly SortDirections[] NoMaskDirections = [.. AllDirections.Where(d => !d.ToString().Contains("mask", StringComparison.OrdinalIgnoreCase))];
 
         public PresetState GenerateRandomPresetState()
         {
@@ -96,7 +94,7 @@ namespace PixelsorterApp.Services
         {
             ArgumentOutOfRangeException.ThrowIfNegative(count);
 
-            List<PresetState> presetStates = new(count);
+            List<PresetState> presetStates = [with(count)];
             for (int i = 0; i < count; i++)
             {
                 presetStates.Add(GenerateRandomPresetState());
