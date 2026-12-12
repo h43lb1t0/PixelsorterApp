@@ -19,6 +19,9 @@ namespace PixelsorterApp.Services
             (false, true,  true)
         ];
 
+        private static readonly (bool Subject, bool Canny, bool Luminance)[] NoSubjectMaskCombinations =
+            [.. AllowedMaskCombinations.Where(c => !c.Subject)];
+
         private static readonly string[] SortByNames = [.. SortBy.GetAllSortingCriteria().Keys];
 
         private static readonly SortDirections[] AllDirections = Enum.GetValues<SortDirections>();
@@ -27,9 +30,16 @@ namespace PixelsorterApp.Services
 
         public PresetState GenerateRandomPresetState()
         {
+            bool maskingLicenseAccepted = Preferences.Get("MaskingLicenseAccepted", false);
+            return GenerateRandomPresetState(maskingLicenseAccepted);
+        }
+
+        private static PresetState GenerateRandomPresetState(bool allowSubjectMask)
+        {
             var rng = Random.Shared;
 
-            var (useSubject, useCanny, useLuminance) = AllowedMaskCombinations[rng.Next(AllowedMaskCombinations.Length)];
+            var maskCombinations = allowSubjectMask ? AllowedMaskCombinations : NoSubjectMaskCombinations;
+            var (useSubject, useCanny, useLuminance) = maskCombinations[rng.Next(maskCombinations.Length)];
             int maskCount = (useSubject ? 1 : 0) + (useCanny ? 1 : 0) + (useLuminance ? 1 : 0);
 
             // Matches MainPageViewModel: ShowWhatToSortSubject / ShowWhatToSortLum are only shown when a single mask is active.
@@ -94,10 +104,11 @@ namespace PixelsorterApp.Services
         {
             ArgumentOutOfRangeException.ThrowIfNegative(count);
 
+            bool maskingLicenseAccepted = Preferences.Get("MaskingLicenseAccepted", false);
             List<PresetState> presetStates = [with(count)];
             for (int i = 0; i < count; i++)
             {
-                presetStates.Add(GenerateRandomPresetState());
+                presetStates.Add(GenerateRandomPresetState(maskingLicenseAccepted));
             }
             return presetStates;
         }
