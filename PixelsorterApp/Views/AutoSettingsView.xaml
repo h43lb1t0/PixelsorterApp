@@ -7,18 +7,43 @@
     xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
     xmlns:viewModels="clr-namespace:PixelsorterApp.ViewModels"
     x:DataType="viewModels:MainPageViewModel">
-    <VerticalStackLayout>
-        <Button
-            x:Name="RandomSettingsButton"
-            Command="{Binding RandomSettingsCommand}"
-            IsEnabled="{Binding IsInteractionEnabled}"
-            Text="Random">
-            <Button.ImageSource>
-                <FontImageSource
-                    FontFamily="MaterialSymbolsFont"
-                    Glyph="{x:Static local:MaterialSymbolsFont.Dice}"
-                    Size="20" />
-            </Button.ImageSource>
-        </Button>
+    <VerticalStackLayout Spacing="16">
+        <Label
+            SemanticProperties.HeadingLevel="Level2"
+            Style="{StaticResource CardHeaderLabel}"
+            Text="Auto magic" />
+
+        <Border>
+            <Border.Shadow>
+                <Shadow
+                    Brush="{AppThemeBinding Light={StaticResource Black},
+                                            Dark={StaticResource White}}"
+                    Opacity="0.10"
+                    Radius="10"
+                    Offset="0,3" />
+            </Border.Shadow>
+            <Grid Padding="16,10" ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Row="0" Spacing="4">
+                    <Label
+                        FontSize="12"
+                        Text="Create random settings"
+                        TextColor="{AppThemeBinding Light={StaticResource TextPrimaryLight},
+                                                    Dark={StaticResource TextPrimaryDark}}" />
+
+                    <Button
+                        x:Name="RandomSettingsButton"
+                        Command="{Binding RandomSettingsCommand}"
+                        IsEnabled="{Binding IsInteractionEnabled}"
+                        Text="Random">
+                        <Button.ImageSource>
+                            <FontImageSource
+                                FontFamily="MaterialSymbolsFont"
+                                Glyph="{x:Static local:MaterialSymbolsFont.Dice}"
+                                Size="20" />
+                        </Button.ImageSource>
+                    </Button>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
     </VerticalStackLayout>
 </ContentView>
