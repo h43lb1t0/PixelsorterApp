@@ -11,6 +11,7 @@ using PixelsorterApp.ViewModels;
 using PixelsorterClassLib.Core;
 using SkiaSharp;
 using System.Diagnostics;
+using UraniumUI.Pages;
 using UXDivers.Popups.Maui.Controls;
 using UXDivers.Popups.Services;
 using Color = Microsoft.Maui.Graphics.Color;
@@ -20,7 +21,7 @@ namespace PixelsorterApp
     /// <summary>
     /// Code-behind host for the main page that bridges platform/UI interactions with <see cref="MainPageViewModel"/>.
     /// </summary>
-    public partial class MainPage : ContentPage
+    public partial class MainPage : UraniumContentPage
     {
         // other
         private readonly double DESKTOP_IMAGE_HEIGHT = 0.75;

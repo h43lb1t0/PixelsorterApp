@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
+<uranium:UraniumContentPage
     x:Class="PixelsorterApp.MainPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -7,6 +7,7 @@
     xmlns:localization="clr-namespace:LocalizationResourceManager.Maui;assembly=LocalizationResourceManager.Maui"
     xmlns:material="http://schemas.enisn-projects.io/dotnet/maui/uraniumui/material"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:uranium="http://schemas.enisn-projects.io/dotnet/maui/uraniumui"
     xmlns:validation="clr-namespace:InputKit.Shared.Validations;assembly=InputKit.Maui"
     xmlns:viewModels="clr-namespace:PixelsorterApp.ViewModels"
     xmlns:views="clr-namespace:PixelsorterApp.Views"
@@ -275,12 +276,10 @@
 
                     <views:PresetsView />
 
-                    <views:AutoSettingsView />
-
                 </VerticalStackLayout>
             </ScrollView>
 
-            <!--  Sticky bottom action bar: Sort always visible, Save appears after first sort  -->
+            <!--  Sticky bottom action bar: Auto Magic sheet trigger + Sort always visible, Save appears after first sort  -->
             <Grid
                 Grid.Row="1"
                 Padding="20,0,20,0"
@@ -292,20 +291,35 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <!--  Hairline separator so the sticky bar reads as elevated over scroll content  -->
                 <BoxView
                     Grid.Row="0"
-                    Grid.ColumnSpan="2"
+                    Grid.ColumnSpan="3"
                     HeightRequest="1"
                     Color="{AppThemeBinding Light={StaticResource DividerLight},
                                             Dark={StaticResource DividerDark}}" />
                 <Button
-                    x:Name="sortBtn"
+                    x:Name="autoMagicBtn"
                     Grid.Row="1"
                     Grid.Column="0"
+                    Margin="0,8,0,16"
+                    Padding="0"
+                    Command="{Binding ToggleAutoMagicSheetCommand}"
+                    FontFamily="MaterialSymbolsFont"
+                    FontSize="22"
+                    IsEnabled="{Binding IsInteractionEnabled}"
+                    SemanticProperties.Description="Open Auto Magic random settings sheet"
+                    Style="{StaticResource SaveButtonStyle}"
+                    Text="{x:Static local:MaterialSymbolsFont.Dice}"
+                    WidthRequest="48" />
+                <Button
+                    x:Name="sortBtn"
+                    Grid.Row="1"
+                    Grid.Column="1"
                     Margin="0,8,0,16"
                     Command="{Binding SortCommand}"
                     HorizontalOptions="Fill"
@@ -315,7 +329,7 @@
                 <Button
                     x:Name="saveBtn"
                     Grid.Row="1"
-                    Grid.Column="1"
+                    Grid.Column="2"
                     Margin="0,8,0,16"
                     Command="{Binding SaveCommand}"
                     HorizontalOptions="Fill"
@@ -329,4 +343,75 @@
         </Grid>
     </Grid>
 
-</ContentPage>
+    <uranium:UraniumContentPage.Attachments>
+        <material:BottomSheetView
+            BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight},
+                                              Dark={StaticResource SurfaceDark}}"
+            CloseOnTapOutside="False"
+            DisablePageWhenOpened="False"
+            IsPresented="{Binding IsAutoMagicSheetPresented, Mode=TwoWay}">
+            <VerticalStackLayout Padding="20,4,20,24" Spacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="SpaceGroteskBold"
+                        FontSize="16"
+                        Text="Auto magic"
+                        VerticalOptions="Center" />
+                    <Button
+                        Grid.Column="1"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        Command="{Binding CloseAutoMagicSheetCommand}"
+                        CornerRadius="16"
+                        FontFamily="MaterialSymbolsFont"
+                        FontSize="20"
+                        HeightRequest="32"
+                        MinimumHeightRequest="32"
+                        MinimumWidthRequest="32"
+                        SemanticProperties.Description="Close Auto Magic sheet"
+                        Text="{x:Static local:MaterialSymbolsFont.Close}"
+                        TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight},
+                                                    Dark={StaticResource TextSecondaryDark}}"
+                        WidthRequest="32" />
+                </Grid>
+
+                <Border Padding="12,10">
+                    <Label
+                        FontFamily="JetBrainsMonoRegular"
+                        FontSize="12"
+                        LineBreakMode="WordWrap"
+                        Text="{Binding CurrentSettingsSummary}"
+                        TextColor="{AppThemeBinding Light={StaticResource TextSecondaryLight},
+                                                    Dark={StaticResource TextSecondaryDark}}" />
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button
+                        x:Name="RandomSettingsButton"
+                        Grid.Column="0"
+                        Command="{Binding RandomSettingsCommand}"
+                        IsEnabled="{Binding IsInteractionEnabled}"
+                        Style="{StaticResource SaveButtonStyle}"
+                        Text="Random">
+                        <Button.ImageSource>
+                            <FontImageSource
+                                FontFamily="MaterialSymbolsFont"
+                                Glyph="{x:Static local:MaterialSymbolsFont.Dice}"
+                                Size="20"
+                                Color="{AppThemeBinding Light={StaticResource Primary},
+                                                        Dark={StaticResource PrimaryDark}}" />
+                        </Button.ImageSource>
+                    </Button>
+                    <Button
+                        Grid.Column="1"
+                        Command="{Binding SortCommand}"
+                        IsEnabled="{Binding IsSortEnabled}"
+                        Text="{localization:Translate Sort}" />
+                </Grid>
+            </VerticalStackLayout>
+        </material:BottomSheetView>
+    </uranium:UraniumContentPage.Attachments>
+
+</uranium:UraniumContentPage>

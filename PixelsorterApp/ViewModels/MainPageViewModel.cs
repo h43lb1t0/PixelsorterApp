@@ -48,6 +48,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [NotifyPropertyChangedFor(nameof(ShowHowToCombine))]
     [NotifyPropertyChangedFor(nameof(IsCannyMaskingEnabled))]
     [NotifyPropertyChangedFor(nameof(IsLumMaskingEnabled))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial bool UseSubjectMask { get; set; }
 
     /// <summary>
@@ -60,6 +61,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [NotifyPropertyChangedFor(nameof(ShowHowToCombine))]
     [NotifyPropertyChangedFor(nameof(IsSubjectMaskingEnabled))]
     [NotifyPropertyChangedFor(nameof(IsLumMaskingEnabled))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial bool UseCanny { get; set; }
 
     /// <summary>
@@ -72,6 +74,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [NotifyPropertyChangedFor(nameof(ShowWhatToSortLum))]
     [NotifyPropertyChangedFor(nameof(ShowWhatToSortSubject))]
     [NotifyPropertyChangedFor(nameof(IsSubjectMaskingEnabled))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial bool UseLumMask { get; set; }
 
     /// <summary>
@@ -127,12 +130,14 @@ public sealed partial class MainPageViewModel : BaseViewModel
     /// Gets or sets the selected sort criterion.
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial LocalizedOption? SelectedSortBy { get; set; }
 
     /// <summary>
     /// Gets or sets the selected sort direction.
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial LocalizedOption? SelectedSortDirection { get; set; }
 
     /// <summary>
@@ -147,6 +152,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ArbitraryAngleValueText))]
     [NotifyPropertyChangedFor(nameof(ArbitraryAngleRotationValue))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial float ArbitraryAngleValue { get; set; } = 45f;
 
     /// <summary>
@@ -166,6 +172,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CannyThreshold))]
     [NotifyPropertyChangedFor(nameof(CannyThresholdText))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial int CannyThresholdPercent { get; set; } = 30;
 
     /// <summary>
@@ -174,11 +181,13 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(LumMaskThreshold))]
     [NotifyPropertyChangedFor(nameof(LumMaskThresholdText))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial int LumMaskThresholdPercent { get; set; } = 50;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SortLumNormalSelected))]
     [NotifyPropertyChangedFor(nameof(SortLumInvertedSelected))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial bool UseInvertedLumMask { get; set; }
 
     /// <summary>
@@ -186,6 +195,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SubjectMaskPaddingText))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial int SubjectMaskPadding { get; set; } = 15;
 
     /// <summary>
@@ -194,6 +204,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SubjectDetectionSensitivityText))]
     [NotifyPropertyChangedFor(nameof(SubjectDetectionSensitivityNormalized))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial float SubjectDetectionSensitivity { get; set; } = 50f;
 
     /// <summary>
@@ -211,6 +222,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(SortBackgroundSelected))]
     [NotifyPropertyChangedFor(nameof(SortForegroundSelected))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial bool UseInvertedSubjectMask { get; set; }
 
     /// <summary>
@@ -219,6 +231,7 @@ public sealed partial class MainPageViewModel : BaseViewModel
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(UseSubtractMasksSelected))]
     [NotifyPropertyChangedFor(nameof(UseAddMasksSelected))]
+    [NotifyPropertyChangedFor(nameof(CurrentSettingsSummary))]
     public partial bool UseSubtractMasks { get; set; } = true;
 
     /// <summary>
@@ -488,6 +501,64 @@ public sealed partial class MainPageViewModel : BaseViewModel
     public IRelayCommand LoadImageCommand => loadImageCommand;
 
     public IRelayCommand ShareImageCommand => shareImageCommand;
+
+    /// <summary>
+    /// Gets or sets whether the Auto Magic bottom sheet is currently presented.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsAutoMagicSheetPresented { get; set; }
+
+    /// <summary>
+    /// Gets a compact human-readable summary of the currently active sort and mask settings.
+    /// </summary>
+    public string CurrentSettingsSummary
+    {
+        get
+        {
+            var directionPart = SortingDirection == SortDirections.ArbitraryAngle
+                ? $"{SelectedSortDirectionName} ({ArbitraryAngleValueText})"
+                : SelectedSortDirectionName;
+
+            var masks = new List<string>(2);
+            if (UseCanny)
+            {
+                masks.Add($"Canny {CannyThresholdText}");
+            }
+            if (UseSubjectMask)
+            {
+                var subjectMode = ShowWhatToSortSubject
+                    ? (UseInvertedSubjectMask ? " FG" : " BG")
+                    : string.Empty;
+                masks.Add($"Subject {SubjectMaskPaddingText}{subjectMode}");
+            }
+            if (UseLumMask)
+            {
+                var lumMode = ShowWhatToSortLum && UseInvertedLumMask ? " Inv" : string.Empty;
+                masks.Add($"Lum {LumMaskThresholdText}{lumMode}");
+            }
+
+            var maskPart = masks.Count switch
+            {
+                0 => "No mask",
+                1 => masks[0],
+                _ => string.Join(UseSubtractMasks ? " − " : " + ", masks)
+            };
+
+            return $"{SelectedSortByName} · {directionPart} · {maskPart}";
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleAutoMagicSheet()
+    {
+        IsAutoMagicSheetPresented = !IsAutoMagicSheetPresented;
+    }
+
+    [RelayCommand]
+    private void CloseAutoMagicSheet()
+    {
+        IsAutoMagicSheetPresented = false;
+    }
 
     [RelayCommand]
     private async Task OpenHelpAsync()
